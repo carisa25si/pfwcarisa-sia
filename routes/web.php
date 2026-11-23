@@ -6,6 +6,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\QuestionController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\AuthController;
 
 
 Route::get('/', function () {
@@ -50,3 +51,9 @@ Route::get('/dashboard', [DashboardController::class, 'index'])
 		->name('dashboard.index');
 
 Route::resource('pelanggan', PelangganController::class);
+
+Route::get('/login', [AuthController::class, 'index'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('auth.login');
+Route::post('/logout', [AuthController::class, 'logout'])
+    ->middleware('auth')
+    ->name('auth.logout');
